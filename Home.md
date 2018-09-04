@@ -1,3 +1,4 @@
 Welcome to the python3 wiki!
 
-pandas
+Jupyter Note Tips
+Pandas
