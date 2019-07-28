@@ -48,7 +48,63 @@ Welcome to the python3 wiki!
 
 `rm -rf /Users/***/.anaconda_backup/20YY-MM-DDThhmmss`  
 
+## Anaconda3 ディレクトリの削除
+CONDA_PREFIXで確認したディレクトリを削除する。  
+`rm -rf /Users/***/.pyenv/versions/anaconda3-5.1.0`
 
+## pyenvの再インストール
+参考：https://qiita.com/yasudadesu/items/1177aa93229e7c4b7a45  
+`python -V`  
+を実行すると
+> pyenv: version `anaconda3-5.1.0' is not installed  
+と表示されるのでpyenvをanacondaに依存しない形で再インストール
+
+### pythonのインストール先を確認
+`which python`  
+> /Users/***/.pyenv/shims/python  
+で確認し、pyenv以下を削除  
+`rm -rf /Users/***/.pyenv`  
+
+### pyenv-virtualenvのアンインストール
+`brew uninstall pyenv-virtualenv`
+`brew uninstall pyenv`  
+
+### pyenvの再インストール
+`brew install pyenv`  
+
+pyenv-virtualenv使わねーよ！と思うも  
+> pyenv: no such command `sh-activate'  
+とpyenv-virtualenv由来のエラーが出るので
+`brew install pyenv-virtualenv`
+
+### pythonのインストール
+`pyenv install 3.7.4`  
+
+> checking whether the C compiler works... no
+
+なんか分からんが、
+`xcode-select --install`
+
+実行後に再インストールすると、無事、pythonがインストールされた。
+
+## 仮想環境作成
+
+### pthonのバージョンを切り替え
+`pyenv versions`  
+
+>* system (set by /Users/***/.pyenv/version)  
+>  3.7.4  
+
+macは2系(system)を使いたがるので、3.7.4に切り替え。  
+`pyenv global 3.7.4`  
+
+`python -V`  
+> Python 3.7.4  
+
+切り変わってくれた。
+
+### 仮想環境作成
+pycharm使うし、dockerあれば、いらないかなっと・・・
 # macへのcaretインストール
 macの標準コンパイラがclangであり、clangは並列コンピュティングapiであるOpenMPに対応していない事が原因っぽい。
 
